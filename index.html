@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeDynasty - 65 Days Investment Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .language-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        .lang-btn {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .highlight {
+            background: linear-gradient(90deg, #b21f1f, #fdbb2d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .register-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 10px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+        
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #1a2a6c;
+            border-bottom: 2px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .investment-options {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .option {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .option h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .option p {
+            font-size: 1.2rem;
+        }
+        
+        .weekly-progress {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .compact-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            min-width: 600px;
+        }
+        
+        .compact-table th, .compact-table td {
+            padding: 8px 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .compact-table th {
+            background-color: #1a2a6c;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .compact-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .compact-table tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .table-note {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #666;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .calculator {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculator h2 {
+            color: #1a2a6c;
+            border-bottom: 2px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .calculator-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1a2a6c;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #1a2a6c;
+        }
+        
+        .result h3 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .result-label {
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .result-value {
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .contact-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-info h3 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .whatsapp-contact {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            max-width: 300px;
+            margin: 20px auto;
+        }
+        
+        .whatsapp-contact:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .whatsapp-icon {
+            font-size: 1.8rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #1a2a6c;
+        }
+        
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .form-field {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .form-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        
+        .form-field input, .form-field select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .save-btn, .view-account-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .save-btn {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+        }
+        
+        .view-account-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .save-btn:hover, .view-account-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .registrations-section {
+            margin-top: 40px;
+        }
+        
+        .toggle-list-btn {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .registrations-list {
+            display: none;
+            overflow-x: auto;
+        }
+        
+        .registrations-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 1200px;
+        }
+        
+        .registrations-table th, .registrations-table td {
+            padding: 10px 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .registrations-table th {
+            background-color: #1a2a6c;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .registrations-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .registrations-table tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .account-link {
+            color: #1a2a6c;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .withdraw-btn {
+            background: linear-gradient(135deg, #fdbb2d, #b21f1f);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .withdraw-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .account-details {
+            margin-top: 20px;
+        }
+        
+        .account-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .account-statement {
+            overflow-x: auto;
+        }
+        
+        .statement-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 700px;
+        }
+        
+        .statement-table th, .statement-table td {
+            padding: 10px 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .statement-table th {
+            background-color: #1a2a6c;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .statement-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .calculator-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .calculator-popup-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .withdrawal-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .withdrawal-modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .backup-restore-section {
+            margin-top: 20px;
+            display: none;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .backup-btn, .restore-btn, .delete-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .backup-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .restore-btn {
+            background: linear-gradient(135deg, #fdbb2d, #b21f1f);
+            color: white;
+        }
+        
+        .delete-btn {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+        }
+        
+        .backup-btn:hover, .restore-btn:hover, .delete-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .toggle-backup-btn {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .toggle-backup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .investment-options {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .calculator-form {
+                max-width: 100%;
+            }
+            
+            .compact-table {
+                font-size: 0.8rem;
+                min-width: 550px;
+            }
+            
+            .compact-table th, .compact-table td {
+                padding: 6px 8px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 20px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .form-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .registrations-table {
+                min-width: 1100px;
+            }
+            
+            .backup-restore-section {
+                flex-direction: column;
+            }
+            
+            .language-switcher {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 15px;
+                display: flex;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            section {
+                padding: 20px 15px;
+            }
+            
+            .compact-table {
+                font-size: 0.75rem;
+                min-width: 500px;
+            }
+            
+            .compact-table th, .compact-table td {
+                padding: 5px 6px;
+            }
+            
+            .modal-content {
+                padding: 15px;
+            }
+            
+            .registrations-table {
+                min-width: 1000px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="language-switcher">
+                <button class="lang-btn" id="hindiBtn">
+                    <i class="fas fa-language"></i> हिंदी
+                </button>
+                <button class="lang-btn" id="englishBtn" style="display: none;">
+                    <i class="fas fa-language"></i> English
+                </button>
+            </div>
+            
+            <h1><span class="highlight">TradeDynasty</span></h1>
+            <p class="tagline">(सिर्फ़ एक बार निवेश पर आधारित)</p>
+            <a href="#" class="register-btn" id="openRegistrationModal">अभी रजिस्ट्रेशन करने के लिए यहां क्लिक करे</a>
+        </header>
+        
+        <div id="registrationModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="closeRegistrationModal">&times;</span>
+                <h2 data-hi="नया रजिस्ट्रेशन" data-en="New Registration">नया रजिस्ट्रेशन</h2>
+                <form class="registration-form" id="registrationForm">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="regNumber" data-hi="रजिस्ट्रेशन नंबर" data-en="Registration Number">रजिस्ट्रेशन नंबर</label>
+                            <input type="text" id="regNumber" data-hi-placeholder="ऑटो जेनरेट होगा" data-en-placeholder="Auto generated" readonly>
+                        </div>
+                        <div class="form-field">
+                            <label for="name" data-hi="नाम" data-en="Name">नाम</label>
+                            <input type="text" id="name" data-hi-placeholder="आपका पूरा नाम" data-en-placeholder="Your full name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="district" data-hi="जिला" data-en="District">जिला</label>
+                            <input type="text" id="district" data-hi-placeholder="आपका जिला" data-en-placeholder="Your district" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="state" data-hi="राज्य" data-en="State">राज्य</label>
+                            <input type="text" id="state" data-hi-placeholder="आपका राज्य" data-en-placeholder="Your state" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="investmentDate" data-hi="निवेश दिनांक" data-en="Investment Date">निवेश दिनांक</label>
+                            <input type="date" id="investmentDate" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="investmentAmountReg" data-hi="निवेश राशि ($)" data-en="Investment Amount ($)">निवेश राशि ($)</label>
+                            <input type="number" id="investmentAmountReg" data-hi-placeholder="उदाहरण: 50" data-en-placeholder="Example: 50" min="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label for="investmentRate" data-hi="निवेश दर (% प्रति दिन)" data-en="Investment Rate (% per day)">निवेश दर (% प्रति दिन)</label>
+                        <input type="number" id="investmentRate" data-hi-placeholder="उदाहरण: 1.072" data-en-placeholder="Example: 1.072" min="0.1" max="10" step="0.001" value="1.072" required>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="submit" class="save-btn" data-hi="सेव करें" data-en="Save">सेव करें</button>
+                        <button type="button" class="view-account-btn" id="viewAccountsBtn" data-hi="अकाउंट देखें" data-en="View Accounts">अकाउंट देखें</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <section class="registrations-section">
+            <h2 data-hi="📋 रजिस्ट्रेशन लिस्ट" data-en="📋 Registration List">📋 रजिस्ट्रेशन लिस्ट</h2>
+            <button class="toggle-list-btn" id="toggleListBtn">
+                <i class="fas fa-plus" id="toggleIcon"></i> <span data-hi="सभी रजिस्ट्रेशन देखें" data-en="View All Registrations">सभी रजिस्ट्रेशन देखें</span>
+            </button>
+            
+            <button class="toggle-backup-btn" id="toggleBackupBtn">
+                <i class="fas fa-cog"></i> <span data-hi="डाटा मैनेजमेंट" data-en="Data Management">डाटा मैनेजमेंट</span>
+            </button>
+            
+            <div class="backup-restore-section" id="backupRestoreSection">
+                <button class="backup-btn" id="backupBtn">
+                    <i class="fas fa-download"></i> <span data-hi="डाटा बैकअप करें" data-en="Backup Data">डाटा बैकअप करें</span>
+                </button>
+                <button class="restore-btn" id="restoreBtn">
+                    <i class="fas fa-upload"></i> <span data-hi="डाटा रिस्टोर करें" data-en="Restore Data">डाटा रिस्टोर करें</span>
+                </button>
+                <button class="delete-btn" id="deleteBtn">
+                    <i class="fas fa-trash"></i> <span data-hi="सभी डाटा हटाएं" data-en="Delete All Data">सभी डाटा हटाएं</span>
+                </button>
+                <input type="file" id="restoreFile" class="file-input" accept=".json">
+            </div>
+            
+            <div class="registrations-list" id="registrationsList">
+                <table class="registrations-table">
+                    <thead>
+                        <tr>
+                            <th data-hi="रजिस्ट्रेशन Id" data-en="Registration Id">रजिस्ट्रेशन Id</th>
+                            <th data-hi="नाम" data-en="Name">नाम</th>
+                            <th data-hi="जिला" data-en="District">जिला</th>
+                            <th data-hi="राज्य" data-en="State">राज्य</th>
+                            <th data-hi="निवेश दिनांक" data-en="Investment Date">निवेश दिनांक</th>
+                            <th data-hi="निवेश राशि" data-en="Investment Amount">निवेश राशि</th>
+                            <th data-hi="आज तक का लाभ" data-en="Profit Till Date">आज तक का लाभ</th>
+                            <th data-hi="निवेश + लाभ" data-en="Investment + Profit">निवेश + लाभ</th>
+                            <th data-hi="विड्रॉल राशि" data-en="Withdrawal Amount">विड्रॉल राशि</th>
+                            <th data-hi="कुल बैलेंस" data-en="Total Balance">कुल बैलेंस</th>
+                            <th data-hi="कार्रवाई" data-en="Action">कार्रवाई</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrationsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <div id="accountModal" class="modal">
+            <div class="modal-content" style="max-width: 900px;">
+                <span class="close-btn" id="closeAccountModal">&times;</span>
+                <h2 id="accountModalTitle" data-hi="अकाउंट विवरण" data-en="Account Details">अकाउंट विवरण</h2>
+                
+                <div class="account-details" id="accountDetails">
+                </div>
+            </div>
+        </div>
+        
+        <div id="withdrawalModal" class="withdrawal-modal">
+            <div class="withdrawal-modal-content">
+                <span class="close-btn" id="closeWithdrawalModal">&times;</span>
+                <h2 data-hi="विड्रॉल रिक्वेस्ट" data-en="Withdrawal Request">विड्रॉल रिक्वेस्ट</h2>
+                <form id="withdrawalForm">
+                    <div class="form-group">
+                        <label for="withdrawalDate" data-hi="विड्रॉल दिनांक" data-en="Withdrawal Date">विड्रॉल दिनांक</label>
+                        <input type="date" id="withdrawalDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="withdrawalAmount" data-hi="विड्रॉल राशि ($)" data-en="Withdrawal Amount ($)">विड्रॉल राशि ($)</label>
+                        <input type="number" id="withdrawalAmount" data-hi-placeholder="विड्रॉल राशि दर्ज करें" data-en-placeholder="Enter withdrawal amount" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="withdrawalRegId" data-hi="रजिस्ट्रेशन ID" data-en="Registration ID">रजिस्ट्रेशन ID</label>
+                        <input type="text" id="withdrawalRegId" readonly>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="save-btn" data-hi="विड्रॉल रिक्वेस्ट सबमिट करें" data-en="Submit Withdrawal Request">विड्रॉल रिक्वेस्ट सबमिट करें</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div id="calculatorPopup" class="calculator-popup">
+            <div class="calculator-popup-content">
+                <span class="close-btn" id="closeCalculatorPopup">&times;</span>
+                <h2 data-hi="📊 रिटर्न कैलकुलेटर" data-en="📊 Return Calculator">📊 रिटर्न कैलकुलेटर</h2>
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="investmentAmount" data-hi="निवेश राशि ($):" data-en="Investment Amount ($):">निवेश राशि ($):</label>
+                        <input type="number" id="investmentAmount" data-hi-placeholder="उदाहरण: 50" data-en-placeholder="Example: 50" min="1" value="50">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timePeriod" data-hi="समय अवधि (दिन):" data-en="Time Period (Days):">समय अवधि (दिन):</label>
+                        <input type="number" id="timePeriod" data-hi-placeholder="उदाहरण: 30" data-en-placeholder="Example: 30" min="1" max="65" value="30">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="growthRate" data-hi="दैनिक वृद्धि दर (%):" data-en="Daily Growth Rate (%):">दैनिक वृद्धि दर (%):</label>
+                        <input type="number" id="growthRate" data-hi-placeholder="उदाहरण: 1.072" data-en-placeholder="Example: 1.072" min="0.1" max="10" step="0.001" value="1.072">
+                    </div>
+                    
+                    <button class="calculate-btn" onclick="calculateReturn()" data-hi="रिटर्न की गणना करें" data-en="Calculate Return">रिटर्न की गणना करें</button>
+                </div>
+                
+                <div id="result" class="result" style="display: none;">
+                    <h3 data-hi="आपके निवेश की प्रगति" data-en="Your Investment Progress">आपके निवेश की प्रगति</h3>
+                    <div class="result-item">
+                        <span class="result-label" data-hi="प्रारंभिक निवेश:" data-en="Initial Investment:">प्रारंभिक निवेश:</span>
+                        <span class="result-value" id="initialAmount">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" data-hi="निवेश अवधि:" data-en="Investment Period:">निवेश अवधि:</span>
+                        <span class="result-value" id="period">0 दिन</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" data-hi="दैनिक वृद्धि दर:" data-en="Daily Growth Rate:">दैनिक वृद्धि दर:</span>
+                        <span class="result-value" id="growthRateValue">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" data-hi="वर्तमान मूल्य:" data-en="Current Value:">वर्तमान मूल्य:</span>
+                        <span class="result-value" id="currentValue">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" data-hi="कुल लाभ:" data-en="Total Profit:">कुल लाभ:</span>
+                        <span class="result-value" id="totalProfit">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" data-hi="प्रगति:" data-en="Progress:">प्रगति:</span>
+                        <span class="result-value" id="progressPercent">0%</span>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar" style="width: 0%;"></div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label" data-hi="अनुमानित अंतिम मूल्य (65 दिन बाद):" data-en="Estimated Final Value (After 65 Days):">अनुमानित अंतिम मूल्य (65 दिन बाद):</span>
+                        <span class="result-value" id="finalValue">$0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="calculator">
+            <h2 data-hi="📊 रिटर्न कैलकुलेटर" data-en="📊 Return Calculator">📊 रिटर्न कैलकुलेटर</h2>
+            <p data-hi="अपने निवेश के संभावित रिटर्न की गणना करने के लिए नीचे दिए गए बटन पर क्लिक करें:" data-en="Click the button below to calculate potential returns on your investment:">अपने निवेश के संभावित रिटर्न की गणना करने के लिए नीचे दिए गए बटन पर क्लिक करें:</p>
+            <button class="calculate-btn" id="openCalculatorPopup" data-hi="रिटर्न कैलकुलेटर खोलें" data-en="Open Return Calculator">रिटर्न कैलकुलेटर खोलें</button>
+        </section>
+        
+        <section>
+            <h2 data-hi="🎯 उद्देश्य" data-en="🎯 Objective">🎯 उद्देश्य</h2>
+            <p data-hi="आपका निवेश सिर्फ 65 दिनों में 2 गुना (डबल) हो जाएगा। यह एक वास्तविक ट्रेडिंग आधारित प्रोजेक्ट है जो पूरी पारदर्शिता से चलाया जा रहा है।" data-en="Your investment will double in just 65 days. This is a real trading-based project being run with complete transparency.">आपका निवेश सिर्फ 65 दिनों में 2 गुना (डबल) हो जाएगा। यह एक वास्तविक ट्रेडिंग आधारित प्रोजेक्ट है जो पूरी पारदर्शिता से चलाया जा रहा है।</p>
+        </section>
+        
+        <section>
+            <h2 data-hi="🗓️ समय अवधि" data-en="🗓️ Time Period">🗓️ समय अवधि</h2>
+            <p data-hi="कुल 65 दिन (लगभग 9 सप्ताह + 2 दिन)" data-en="Total 65 days (Approximately 9 weeks + 2 days)">कुल 65 दिन (लगभग 9 सप्ताह + 2 दिन)</p>
+        </section>
+        
+        <section>
+            <h2 data-hi="💵 निवेश विकल्प" data-en="💵 Investment Options">💵 निवेश विकल्प</h2>
+            <p data-hi="आप दो में से कोई एक विकल्प चुन सकते हैं –" data-en="You can choose one of two options –">आप दो में से कोई एक विकल्प चुन सकते हैं –</p>
+            
+            <div class="investment-options">
+                <div class="option">
+                    <h3 data-hi="1️⃣ $50 निवेश" data-en="1️⃣ $50 Investment">1️⃣ $50 निवेश</h3>
+                    <p data-hi="65 दिन के बाद $100 रिटर्न" data-en="$100 return after 65 days">65 दिन के बाद $100 रिटर्न</p>
+                </div>
+                <div class="option">
+                    <h3 data-hi="2️⃣ $105 निवेश" data-en="2️⃣ $105 Investment">2️⃣ $105 निवेश</h3>
+                    <p data-hi="65 दिन के बाद $210 रिटर्न" data-en="$210 return after 65 days">65 दिन के बाद $210 रिटर्न</p>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2 data-hi="📈 ग्रोथ रेट" data-en="📈 Growth Rate">📈 ग्रोथ रेट</h2>
+            <p><strong data-hi="प्रति दिन वृद्धि:" data-en="Daily Growth:">प्रति दिन वृद्धि:</strong> <span data-hi="लगभग 1.072% प्रति दिन" data-en="Approximately 1.072% per day">लगभग 1.072% प्रति दिन</span></p>
+            <p><strong data-hi="प्रति सप्ताह औसत रिटर्न:" data-en="Average Weekly Return:">प्रति सप्ताह औसत रिटर्न:</strong> <span data-hi="लगभग 7.75% प्रति सप्ताह" data-en="Approximately 7.75% per week">लगभग 7.75% प्रति सप्ताह</span></p>
+            <p data-hi="👉 इस दर से 65 दिन में कुल रिटर्न लगभग 100% तक पहुँच जाता है।" data-en="👉 At this rate, total return reaches approximately 100% in 65 days.">👉 इस दर से 65 दिन में कुल रिटर्न लगभग 100% तक पहुँच जाता है।</p>
+        </section>
+        
+        <section>
+            <h2 data-hi="📅 साप्ताहिक प्रगति" data-en="📅 Weekly Progress">📅 साप्ताहिक प्रगति</h2>
+            <div class="weekly-progress">
+                <table class="compact-table">
+                    <thead>
+                        <tr>
+                            <th data-hi="सप्ताह" data-en="Week">सप्ताह</th>
+                            <th data-hi="दिन" data-en="Days">दिन</th>
+                            <th data-hi="रिटर्न" data-en="Return">रिटर्न</th>
+                            <th data-hi="$50 पर" data-en="On $50">$50 पर</th>
+                            <th data-hi="$105 पर" data-en="On $105">$105 पर</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-hi="सप्ताह 1" data-en="Week 1">सप्ताह 1</td>
+                            <td>1-7</td>
+                            <td>7.75%</td>
+                            <td>$53.87</td>
+                            <td>$113.13</td>
+                        </tr>
+                        <tr>
+                            <td data-hi="सप्ताह 2" data-en="Week 2">सप्ताह 2</td>
+                            <td>8-14</td>
+                            <td>7.75%</td>
+                            <td>$58.02</td>
+                            <td>$122.04</td>
+                        </tr>
+                        <tr>
+                            <td data-hi="सप्ताह 3" data-en="Week 3">सप्ताह 3</td>
+                            <td>15-21</td>
+                            <td>7.75%</td>
+                            <td>$62.47</td>
+                            <td>$131.18</td>
+                        </tr>
+                        <tr>
+                            <td data-hi="सप्ताह 4" data-en="Week 4">सप्ताह 4</td>
+                            <td>22-28</td>
+                            <td>7.75%</td>
+                            <td>$67.26</td>
+                            <td>$140.66</td>
+                        </tr>
+                        <tr>
+                            <td data-hi="सप्ताह 5" data-en="Week 5">सप्ताह 5</td>
+                            <td>29-35</td>
+                            <td>7.75%</td>
+                            <td>$72.41</td>
+                            <td>$150.53</td>
+                        </tr>
+                        <tr>
+                            <td data-hi="सप्ताह 6" data-en="Week 6">सप्ताह 6</td>
+                            <td>36-42</td>
+                            <td>7.75%</td>
+                            <td>$77.96</td>
+                            <td>$160.91</td>
+                        </tr>
+                        <tr>
+                            <td data-hi="सप्ताह 7" data-en="Week 7">सप्ताह 7</td>
+                            <td>43-49</td>
+                            <td>7.75%</td>
+                            <td>$83.93</td>
+                            <td>$171.76</td>
+                        </tr>
+                        <tr>
+                            <td data-hi="सप्ताह 8" data-en="Week 8">सप्ताह 8</td>
+                            <td>50-56</td>
+                            <td>7.75%</td>
+                            <td>$90.36</td>
+                            <td>$183.15</td>
+                        </tr>
+                        <tr>
+                            <td data-hi="सप्ताह 9" data-en="Week 9">सप्ताह 9</td>
+                            <td>57-63</td>
+                            <td>7.75%</td>
+                            <td>$97.29</td>
+                            <td>$196.32</td>
+                        </tr>
+                        <tr>
+                            <td data-hi="सप्ताह 10" data-en="Week 10">सप्ताह 10</td>
+                            <td>64-65</td>
+                            <td>~2.2%</td>
+                            <td>$100.00</td>
+                            <td>$210.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="table-note" data-hi="टेबल को साइड स्क्रॉल करके पूरा देखें" data-en="Scroll sideways to view the complete table">टेबल को साइड स्क्रॉल करके पूरा देखें</p>
+            </div>
+        </section>
+        
+        <section>
+            <h2 data-hi="🔢 कुल परिणाम" data-en="🔢 Total Results">🔢 कुल परिणाम</h2>
+            <p><strong data-hi="अगर आप ने $50 लगाया → 65 दिन बाद $100 मिलेगा।" data-en="If you invested $50 → You will get $100 after 65 days.">अगर आप ने $50 लगाया → 65 दिन बाद $100 मिलेगा।</strong></p>
+            <p><strong data-hi="अगर आप ने $105 लगाया → 65 दिन बाद $210 मिलेगा।" data-en="If you invested $105 → You will get $210 after 65 days.">अगर आप ने $105 लगाया → 65 दिन बाद $210 मिलेगा।</strong></p>
+        </section>
+        
+        <section>
+            <h2 data-hi="📊 सारांश" data-en="📊 Summary">📊 सारांश</h2>
+            <p data-hi="यह प्रोजेक्ट दिखाता है कि अगर आप एक बार $50 या $105 निवेश करते हैं, और प्रतिदिन औसतन 1.072% की वृद्धि पाते हैं, तो 65 वें दिन तक आपकी पूँजी बिलकुल दोगुनी हो जाएगी।" data-en="This project shows that if you invest $50 or $105 once, and get an average growth of 1.072% daily, your capital will exactly double by the 65th day.">यह प्रोजेक्ट दिखाता है कि अगर आप एक बार $50 या $105 निवेश करते हैं, और प्रतिदिन औसतन 1.072% की वृद्धि पाते हैं, तो 65 वें दिन तक आपकी पूँजी बिलकुल दोगुनी हो जाएगी।</p>
+            <p data-hi="हर सप्ताह लगभग 7.75% की स्थिर गति से आपका निवेश लगातार बढ़ता रहेगा।" data-en="Your investment will continuously grow at a steady pace of approximately 7.75% every week.">हर सप्ताह लगभग 7.75% की स्थिर गति से आपका निवेश लगातार बढ़ता रहेगा।</p>
+        </section>
+        
+        <section>
+            <h2 data-hi="⚠️ महत्वपूर्ण चेतावनी" data-en="⚠️ Important Warning">⚠️ महत्वपूर्ण चेतावनी</h2>
+            <div class="warning">
+                <p data-hi="1️⃣ आप अपना पैसा कभी भी निकाल सकते हैं; इसके लिए 24 से 48 घंटे का समय दिया जाएगा।" data-en="1️⃣ You can withdraw your money anytime; 24 to 48 hours will be given for this.">1️⃣ आप अपना पैसा कभी भी निकाल सकते हैं; इसके लिए 24 से 48 घंटे का समय दिया जाएगा।</p>
+                <p data-hi="2️⃣ इस प्रोजेक्ट में सिर्फ़ 100 इन्वेस्टर्स ही शामिल होंगे — और 65 दिन तक कोई नया जुड़ाव नहीं होगा।" data-en="2️⃣ Only 100 investors will be included in this project — and no new connections will be made for 65 days.">2️⃣ इस प्रोजेक्ट में सिर्फ़ 100 इन्वेस्टर्स ही शामिल होंगे — और 65 दिन तक कोई नया जुड़ाव नहीं होगा।</p>
+                <p data-hi="3️⃣ '65 दिन प्रोजेक्ट' दुनिया का सबसे बड़ा और सबसे अधिक रिटर्न देने वाला वास्तविक ट्रेडिंग प्रोजेक्ट बन रहा है।" data-en="3️⃣ '65 Day Project' is becoming the world's largest and highest returning real trading project.">3️⃣ '65 दिन प्रोजेक्ट' दुनिया का सबसे बड़ा और सबसे अधिक रिटर्न देने वाला वास्तविक ट्रेडिंग प्रोजेक्ट बन रहा है।</p>
+                <p data-hi="4️⃣ इसका उद्देश्य यह दिखाना है कि एक अनुभवी ट्रेडर कैसे सिस्टमेटिक रणनीति और तकनीकी विश्लेषण से निरंतर मुनाफ़ा कमा सकता है।" data-en="4️⃣ Its purpose is to show how an experienced trader can earn consistent profits through systematic strategy and technical analysis.">4️⃣ इसका उद्देश्य यह दिखाना है कि एक अनुभवी ट्रेडर कैसे सिस्टमेटिक रणनीति और तकनीकी विश्लेषण से निरंतर मुनाफ़ा कमा सकता है।</p>
+                <p data-hi="5️⃣ प्रारंभिक 65 दिन ट्रायल फेज़ रहेंगे ।" data-en="5️⃣ The initial 65 days will be a trial phase.">5️⃣ प्रारंभिक 65 दिन ट्रायल फेज़ रहेंगे ।</p>
+                <p data-hi="6️⃣ इस प्रोजेक्ट के बाद 2026 तक कंपनी का खुद का मोबाइल एप्लिकेशन और कंपनी के MD भी निवेशकों से सीधे मिलेंगे।" data-en="6️⃣ After this project, the company's own mobile application will be available by 2026 and the company's MD will also meet investors directly.">6️⃣ इस प्रोजेक्ट के बाद 2026 तक कंपनी का खुद का मोबाइल एप्लिकेशन और कंपनी के MD भी निवेशकों से सीधे मिलेंगे।</p>
+            </div>
+        </section>
+        
+        <section>
+            <h2 data-hi="🌟 विशेष संदेश" data-en="🌟 Special Message">🌟 विशेष संदेश</h2>
+            <p data-hi="यह प्रोजेक्ट सिर्फ निवेश नहीं बल्कि सीखने और समझने का अवसर है — कैसे एक प्रोफेशनल ट्रेडर बाज़ार की अस्थिरता में भी स्थिर लाभ कमा सकता है।" data-en="This project is not just about investment but an opportunity to learn and understand — how a professional trader can earn stable profits even in market volatility.">यह प्रोजेक्ट सिर्फ निवेश नहीं बल्कि सीखने और समझने का अवसर है — कैसे एक प्रोफेशनल ट्रेडर बाज़ार की अस्थिरता में भी स्थिर लाभ कमा सकता है।</p>
+        </section>
+        
+        <section class="contact-section">
+            <h2 data-hi="📞 संपर्क करें" data-en="📞 Contact Us">📞 संपर्क करें</h2>
+            
+            <div class="contact-info">
+                <h3 data-hi="🙏 आपका अपना" data-en="🙏 Yours Truly">🙏 आपका अपना</h3>
+                <p><strong>डॉ. गोविंद सिंह चंद्रावत</strong></p>
+                <p><strong data-hi="प्रोजेक्ट सुदर्शन" data-en="Project Sudarshan">प्रोजेक्ट सुदर्शन</strong></p>
+                
+                <a href="https://wa.me/918269525270" class="whatsapp-contact" target="_blank">
+                    <i class="fab fa-whatsapp whatsapp-icon"></i>
+                    <span data-hi="व्हाट्सएप पर संपर्क करें" data-en="Contact on WhatsApp">व्हाट्सएप पर संपर्क करें</span>
+                </a>
+                
+                <p>📞 <span data-hi="फोन / व्हाट्सऐप नंबर:" data-en="Phone / WhatsApp Number:">फोन / व्हाट्सऐप नंबर:</span> <strong>8269525270</strong></p>
+            </div>
+        </section>
+        
+        <footer>
+            <p data-hi="© 2023 प्रोजेक्ट सुदर्शन - सभी अधिकार सुरक्षित" data-en="© 2023 Project Sudarshan - All Rights Reserved">© 2023 प्रोजेक्ट सुदर्शन - सभी अधिकार सुरक्षित</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const registrationModal = document.getElementById('registrationModal');
+        const openRegistrationModal = document.getElementById('openRegistrationModal');
+        const closeRegistrationModal = document.getElementById('closeRegistrationModal');
+        const registrationForm = document.getElementById('registrationForm');
+        const toggleListBtn = document.getElementById('toggleListBtn');
+        const toggleIcon = document.getElementById('toggleIcon');
+        const registrationsList = document.getElementById('registrationsList');
+        const registrationsTableBody = document.getElementById('registrationsTableBody');
+        const accountModal = document.getElementById('accountModal');
+        const closeAccountModal = document.getElementById('closeAccountModal');
+        const accountDetails = document.getElementById('accountDetails');
+        const viewAccountsBtn = document.getElementById('viewAccountsBtn');
+        const calculatorPopup = document.getElementById('calculatorPopup');
+        const openCalculatorPopup = document.getElementById('openCalculatorPopup');
+        const closeCalculatorPopup = document.getElementById('closeCalculatorPopup');
+        const withdrawalModal = document.getElementById('withdrawalModal');
+        const closeWithdrawalModal = document.getElementById('closeWithdrawalModal');
+        const withdrawalForm = document.getElementById('withdrawalForm');
+        const backupBtn = document.getElementById('backupBtn');
+        const restoreBtn = document.getElementById('restoreBtn');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const restoreFile = document.getElementById('restoreFile');
+        const toggleBackupBtn = document.getElementById('toggleBackupBtn');
+        const backupRestoreSection = document.getElementById('backupRestoreSection');
+        const hindiBtn = document.getElementById('hindiBtn');
+        const englishBtn = document.getElementById('englishBtn');
+        
+        // Registration Data Storage
+        let registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+        let nextRegId = parseInt(localStorage.getItem('nextRegId')) || 1001;
+        
+        // Language Management
+        let currentLanguage = 'hi';
+        
+        // Google Apps Script URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQv0bWHqC8ChZ_DGqtN_dKMbRzpnfb-tvalJkhQrA3gMi_fotx3pNENrd-Ohb4yXLjhA/exec';
+        
+        // Google Sheets Functions
+        async function saveToGoogleSheets(registrationData) {
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(registrationData)
+                });
+                
+                const result = await response.json();
+                return result;
+            } catch (error) {
+                console.error('Error saving to Google Sheets:', error);
+                return {result: "error", error: error.toString()};
+            }
+        }
+
+        async function loadFromGoogleSheets() {
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL);
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('Error loading from Google Sheets:', error);
+                return [];
+            }
+        }
+        
+        // Language Switch Function
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            document.querySelectorAll('[data-hi]').forEach(element => {
+                if (lang === 'hi') {
+                    if (element.tagName === 'INPUT' && element.hasAttribute('data-hi-placeholder')) {
+                        element.placeholder = element.getAttribute('data-hi-placeholder');
+                    } else {
+                        element.textContent = element.getAttribute('data-hi');
+                    }
+                } else {
+                    if (element.tagName === 'INPUT' && element.hasAttribute('data-en-placeholder')) {
+                        element.placeholder = element.getAttribute('data-en-placeholder');
+                    } else {
+                        element.textContent = element.getAttribute('data-en');
+                    }
+                }
+            });
+            
+            if (lang === 'hi') {
+                hindiBtn.style.display = 'none';
+                englishBtn.style.display = 'flex';
+            } else {
+                hindiBtn.style.display = 'flex';
+                englishBtn.style.display = 'none';
+            }
+            
+            updateTableHeaders();
+            document.title = lang === 'hi' ? '65 दिन में पैसे डबल - ट्रेडिंग प्रोजेक्ट' : 'Double Money in 65 Days - Trading Project';
+        }
+        
+        function updateTableHeaders() {
+            const tableHeaders = document.querySelectorAll('.registrations-table th');
+            tableHeaders.forEach((th, index) => {
+                if (currentLanguage === 'hi') {
+                    th.textContent = th.getAttribute('data-hi');
+                } else {
+                    th.textContent = th.getAttribute('data-en');
+                }
+            });
+        }
+        
+        // Event Listeners
+        hindiBtn.addEventListener('click', () => switchLanguage('hi'));
+        englishBtn.addEventListener('click', () => switchLanguage('en'));
+        
+        openRegistrationModal.addEventListener('click', function(e) {
+            e.preventDefault();
+            registrationModal.style.display = 'block';
+            document.getElementById('regNumber').value = `REG${nextRegId}`;
+            document.getElementById('investmentDate').valueAsDate = new Date();
+        });
+        
+        closeRegistrationModal.addEventListener('click', function() {
+            registrationModal.style.display = 'none';
+        });
+        
+        closeAccountModal.addEventListener('click', function() {
+            accountModal.style.display = 'none';
+        });
+        
+        openCalculatorPopup.addEventListener('click', function() {
+            calculatorPopup.style.display = 'block';
+        });
+        
+        closeCalculatorPopup.addEventListener('click', function() {
+            calculatorPopup.style.display = 'none';
+        });
+        
+        closeWithdrawalModal.addEventListener('click', function() {
+            withdrawalModal.style.display = 'none';
+        });
+        
+        toggleBackupBtn.addEventListener('click', function() {
+            if (backupRestoreSection.style.display === 'flex') {
+                backupRestoreSection.style.display = 'none';
+                if (currentLanguage === 'hi') {
+                    toggleBackupBtn.innerHTML = '<i class="fas fa-cog"></i> डाटा मैनेजमेंट';
+                } else {
+                    toggleBackupBtn.innerHTML = '<i class="fas fa-cog"></i> Data Management';
+                }
+            } else {
+                backupRestoreSection.style.display = 'flex';
+                if (currentLanguage === 'hi') {
+                    toggleBackupBtn.innerHTML = '<i class="fas fa-times"></i> डाटा मैनेजमेंट छुपाएं';
+                } else {
+                    toggleBackupBtn.innerHTML = '<i class="fas fa-times"></i> Hide Data Management';
+                }
+            }
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === registrationModal) {
+                registrationModal.style.display = 'none';
+            }
+            if (e.target === accountModal) {
+                accountModal.style.display = 'none';
+            }
+            if (e.target === calculatorPopup) {
+                calculatorPopup.style.display = 'none';
+            }
+            if (e.target === withdrawalModal) {
+                withdrawalModal.style.display = 'none';
+            }
+        });
+        
+        toggleListBtn.addEventListener('click', function() {
+            if (registrationsList.style.display === 'block') {
+                registrationsList.style.display = 'none';
+                toggleIcon.className = 'fas fa-plus';
+                if (currentLanguage === 'hi') {
+                    toggleListBtn.innerHTML = '<i class="fas fa-plus" id="toggleIcon"></i> सभी रजिस्ट्रेशन देखें';
+                } else {
+                    toggleListBtn.innerHTML = '<i class="fas fa-plus" id="toggleIcon"></i> View All Registrations';
+                }
+            } else {
+                registrationsList.style.display = 'block';
+                toggleIcon.className = 'fas fa-minus';
+                if (currentLanguage === 'hi') {
+                    toggleListBtn.innerHTML = '<i class="fas fa-minus" id="toggleIcon"></i> रजिस्ट्रेशन लिस्ट छुपाएं';
+                } else {
+                    toggleListBtn.innerHTML = '<i class="fas fa-minus" id="toggleIcon"></i> Hide Registration List';
+                }
+                updateRegistrationsTable();
+            }
+        });
+        
+        viewAccountsBtn.addEventListener('click', function() {
+            registrationModal.style.display = 'none';
+            accountModal.style.display = 'block';
+            showAccountDetails();
+        });
+        
+        // Registration Form Submission
+        registrationForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const regId = document.getElementById('regNumber').value;
+            const name = document.getElementById('name').value;
+            const district = document.getElementById('district').value;
+            const state = document.getElementById('state').value;
+            const investmentDate = document.getElementById('investmentDate').value;
+            const investmentAmount = parseFloat(document.getElementById('investmentAmountReg').value);
+            const investmentRate = parseFloat(document.getElementById('investmentRate').value);
+            
+            const newRegistration = {
+                id: regId,
+                name: name,
+                district: district,
+                state: state,
+                investmentDate: investmentDate,
+                investmentAmount: investmentAmount,
+                investmentRate: investmentRate,
+                withdrawals: []
+            };
+            
+            // Save to Google Sheets
+            const googleSheetsData = {
+                regNumber: regId,
+                name: name,
+                district: district,
+                state: state,
+                investmentDate: investmentDate,
+                investmentAmount: investmentAmount,
+                investmentRate: investmentRate
+            };
+            
+            const saveResult = await saveToGoogleSheets(googleSheetsData);
+            
+            if (saveResult.result === "success") {
+                // Save to local storage
+                registrations.push(newRegistration);
+                localStorage.setItem('registrations', JSON.stringify(registrations));
+                localStorage.setItem('nextRegId', nextRegId + 1);
+                nextRegId++;
+                
+                if (currentLanguage === 'hi') {
+                    alert(`रजिस्ट्रेशन सफल! आपका रजिस्ट्रेशन ID: ${regId}\nडेटा Google Sheets में सेव हो गया है।`);
+                } else {
+                    alert(`Registration Successful! Your Registration ID: ${regId}\nData saved to Google Sheets.`);
+                }
+                registrationForm.reset();
+                registrationModal.style.display = 'none';
+                
+                if (registrationsList.style.display === 'block') {
+                    updateRegistrationsTable();
+                }
+            } else {
+                if (currentLanguage === 'hi') {
+                    alert(`रजिस्ट्रेशन में त्रुटि: ${saveResult.error}`);
+                } else {
+                    alert(`Registration Error: ${saveResult.error}`);
+                }
+            }
+        });
+        
+        // Update Registrations Table
+        function updateRegistrationsTable() {
+            registrationsTableBody.innerHTML = '';
+            
+            if (registrations.length === 0) {
+                const row = document.createElement('tr');
+                if (currentLanguage === 'hi') {
+                    row.innerHTML = `<td colspan="11" style="text-align: center;">कोई रजिस्ट्रेशन नहीं मिला</td>`;
+                } else {
+                    row.innerHTML = `<td colspan="11" style="text-align: center;">No Registrations Found</td>`;
+                }
+                registrationsTableBody.appendChild(row);
+                return;
+            }
+            
+            registrations.forEach(reg => {
+                const row = document.createElement('tr');
+                
+                const daysPassed = calculateDaysPassed(reg.investmentDate);
+                const profitToDate = calculateProfit(reg.investmentAmount, reg.investmentRate, daysPassed);
+                const totalWithdrawn = calculateTotalWithdrawn(reg.withdrawals);
+                const currentBalance = reg.investmentAmount + profitToDate - totalWithdrawn;
+                
+                row.innerHTML = `
+                    <td>${reg.id}</td>
+                    <td>${reg.name}</td>
+                    <td>${reg.district}</td>
+                    <td>${reg.state}</td>
+                    <td>${formatDate(reg.investmentDate)}</td>
+                    <td>$${reg.investmentAmount.toFixed(2)}</td>
+                    <td>$${profitToDate.toFixed(2)}</td>
+                    <td>$${(reg.investmentAmount + profitToDate).toFixed(2)}</td>
+                    <td>$${totalWithdrawn.toFixed(2)}</td>
+                    <td>$${currentBalance.toFixed(2)}</td>
+                    <td>
+                        <span class="account-link" onclick="viewAccountDetails('${reg.id}')">${currentLanguage === 'hi' ? 'अकाउंट देखें' : 'View Account'}</span>
+                        <button class="withdraw-btn" onclick="openWithdrawalModal('${reg.id}')">${currentLanguage === 'hi' ? 'विड्रॉल' : 'Withdraw'}</button>
+                    </td>
+                `;
+                
+                registrationsTableBody.appendChild(row);
+            });
+        }
+        
+        function calculateDaysPassed(investmentDate) {
+            const startDate = new Date(investmentDate);
+            const currentDate = new Date();
+            const timeDiff = currentDate.getTime() - startDate.getTime();
+            return Math.max(0, Math.floor(timeDiff / (1000 * 3600 * 24)));
+        }
+        
+        function calculateProfit(amount, rate, days) {
+            return amount * (Math.pow(1 + rate/100, days) - 1);
+        }
+        
+        function calculateTotalWithdrawn(withdrawals) {
+            return withdrawals.reduce((total, withdrawal) => total + withdrawal.amount, 0);
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('hi-IN');
+        }
+        
+        function viewAccountDetails(regId) {
+            accountModal.style.display = 'block';
+            const reg = registrations.find(r => r.id === regId);
+            
+            if (!reg) return;
+            
+            const daysPassed = calculateDaysPassed(reg.investmentDate);
+            const profitToDate = calculateProfit(reg.investmentAmount, reg.investmentRate, daysPassed);
+            const totalWithdrawn = calculateTotalWithdrawn(reg.withdrawals);
+            const currentBalance = reg.investmentAmount + profitToDate - totalWithdrawn;
+            
+            document.getElementById('accountModalTitle').textContent = `${reg.id} - ${currentLanguage === 'hi' ? 'अकाउंट विवरण' : 'Account Details'}`;
+            
+            let accountHTML = `
+                <div class="account-info">
+                    <h3>अकाउंट सारांश</h3>
+                    <div class="result-item">
+                        <span class="result-label">निवेश राशि:</span>
+                        <span class="result-value">$${reg.investmentAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">आज तक का लाभ:</span>
+                        <span class="result-value">+$${profitToDate.toFixed(2)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">निवेश + लाभ:</span>
+                        <span class="result-value">$${(reg.investmentAmount + profitToDate).toFixed(2)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">विड्रॉल राशि:</span>
+                        <span class="result-value">-$${totalWithdrawn.toFixed(2)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">कुल बैलेंस:</span>
+                        <span class="result-value">$${currentBalance.toFixed(2)}</span>
+                    </div>
+                    <button class="withdraw-btn" onclick="openWithdrawalModal('${reg.id}')" style="margin-top: 15px;">विड्रॉल करें</button>
+                </div>
+                
+                <h3>दैनिक अकाउंट स्टेटमेंट</h3>
+                <div class="account-statement">
+                    <table class="statement-table">
+                        <thead>
+                            <tr>
+                                <th>दिनांक</th>
+                                <th>दिन</th>
+                                <th>निवेश</th>
+                                <th>विड्रॉल दिनांक</th>
+                                <th>विड्रॉल अमाउंट</th>
+                                <th>बैलेंस</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            const startDate = new Date(reg.investmentDate);
+            let currentBalanceCalc = reg.investmentAmount;
+            let totalDeposit = reg.investmentAmount;
+            let totalWithdrawal = 0;
+            
+            for (let day = 0; day <= daysPassed; day++) {
+                const currentDate = new Date(startDate);
+                currentDate.setDate(startDate.getDate() + day);
+                
+                const dailyProfit = currentBalanceCalc * (reg.investmentRate / 100);
+                currentBalanceCalc += dailyProfit;
+                totalDeposit += dailyProfit;
+                
+                const withdrawalOnThisDay = reg.withdrawals.find(w => {
+                    const withdrawalDate = new Date(w.date);
+                    return withdrawalDate.toDateString() === currentDate.toDateString();
+                });
+                
+                let withdrawalDate = '-';
+                let withdrawalAmount = '-';
+                
+                if (withdrawalOnThisDay) {
+                    withdrawalDate = formatDate(withdrawalOnThisDay.date);
+                    withdrawalAmount = `-$${withdrawalOnThisDay.amount.toFixed(2)}`;
+                    currentBalanceCalc -= withdrawalOnThisDay.amount;
+                    totalWithdrawal += withdrawalOnThisDay.amount;
+                }
+                
+                accountHTML += `
+                    <tr>
+                        <td>${formatDate(currentDate)}</td>
+                        <td>${day}</td>
+                        <td>${day === 0 ? `+$${reg.investmentAmount.toFixed(2)}` : '+'}</td>
+                        <td>${withdrawalDate}</td>
+                        <td>${withdrawalAmount}</td>
+                        <td>$${currentBalanceCalc.toFixed(2)}</td>
+                    </tr>
+                `;
+            }
+            
+            accountHTML += `
+                <tr style="font-weight: bold; background-color: #e9ecef;">
+                    <td colspan="2">कुल</td>
+                    <td>+$${totalDeposit.toFixed(2)}</td>
+                    <td>-</td>
+                    <td>-$${totalWithdrawal.toFixed(2)}</td>
+                    <td>$${currentBalance.toFixed(2)}</td>
+                </tr>
+            `;
+            
+            accountHTML += `</tbody></table></div>`;
+            
+            accountHTML += `
+                <h3>साप्ताहिक प्रगति</h3>
+                <div class="account-statement">
+                    <table class="statement-table">
+                        <thead>
+                            <tr>
+                                <th>सप्ताह</th>
+                                <th>सप्ताह रिटर्न</th>
+                                <th>निवेश पर</th>
+                                <th>कुल राशि</th>
+                                <th>लाभ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            const weeks = Math.ceil(daysPassed / 7);
+            let totalWeekReturn = 0;
+            let totalInvestment = 0;
+            let totalAmount = 0;
+            let totalProfit = 0;
+            
+            for (let week = 1; week <= weeks; week++) {
+                const weekStartDay = (week - 1) * 7;
+                const weekEndDay = Math.min(week * 7 - 1, daysPassed);
+                
+                if (weekEndDay < weekStartDay) continue;
+                
+                const startBalance = reg.investmentAmount * Math.pow(1 + reg.investmentRate/100, weekStartDay);
+                const endBalance = reg.investmentAmount * Math.pow(1 + reg.investmentRate/100, weekEndDay);
+                const weekReturn = endBalance - startBalance;
+                const weekInvestment = reg.investmentAmount;
+                const weekTotal = endBalance;
+                const weekProfit = weekReturn;
+                
+                accountHTML += `
+                    <tr>
+                        <td>${week}</td>
+                        <td>$${weekReturn.toFixed(2)}</td>
+                        <td>$${weekInvestment.toFixed(2)}</td>
+                        <td>$${weekTotal.toFixed(2)}</td>
+                        <td>$${weekProfit.toFixed(2)}</td>
+                    </tr>
+                `;
+                
+                totalWeekReturn += weekReturn;
+                totalInvestment += weekInvestment;
+                totalAmount += weekTotal;
+                totalProfit += weekProfit;
+            }
+            
+            accountHTML += `
+                <tr style="font-weight: bold; background-color: #e9ecef;">
+                    <td>कुल</td>
+                    <td>$${totalWeekReturn.toFixed(2)}</td>
+                    <td>$${totalInvestment.toFixed(2)}</td>
+                    <td>$${totalAmount.toFixed(2)}</td>
+                    <td>$${totalProfit.toFixed(2)}</td>
+                </tr>
+            `;
+            
+            accountHTML += `</tbody></table></div>`;
+            
+            accountHTML += `
+                <button class="download-btn" onclick="downloadAccountStatement('${reg.id}')">
+                    <i class="fas fa-download"></i> एक्सेल में डाउनलोड करें
+                </button>
+            `;
+            
+            accountDetails.innerHTML = accountHTML;
+        }
+        
+        function showAccountDetails() {
+            document.getElementById('accountModalTitle').textContent = 'सभी अकाउंट्स का विवरण';
+            
+            let accountHTML = '<h3>सभी रजिस्ट्रेशन का सारांश</h3>';
+            
+            if (registrations.length === 0) {
+                accountHTML += '<p>कोई रजिस्ट्रेशन नहीं मिला।</p>';
+            } else {
+                accountHTML += `
+                    <div class="account-statement">
+                        <table class="statement-table">
+                            <thead>
+                                <tr>
+                                    <th>रजिस्ट्रेशन ID</th>
+                                    <th>नाम</th>
+                                    <th>निवेश राशि</th>
+                                    <th>आज तक का लाभ</th>
+                                    <th>निवेश + लाभ</th>
+                                    <th>विड्रॉल राशि</th>
+                                    <th>कुल बैलेंस</th>
+                                    <th>कार्रवाई</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+                
+                registrations.forEach(reg => {
+                    const daysPassed = calculateDaysPassed(reg.investmentDate);
+                    const profitToDate = calculateProfit(reg.investmentAmount, reg.investmentRate, daysPassed);
+                    const totalWithdrawn = calculateTotalWithdrawn(reg.withdrawals);
+                    const currentBalance = reg.investmentAmount + profitToDate - totalWithdrawn;
+                    
+                    accountHTML += `
+                        <tr>
+                            <td>${reg.id}</td>
+                            <td>${reg.name}</td>
+                            <td>$${reg.investmentAmount.toFixed(2)}</td>
+                            <td>$${profitToDate.toFixed(2)}</td>
+                            <td>$${(reg.investmentAmount + profitToDate).toFixed(2)}</td>
+                            <td>$${totalWithdrawn.toFixed(2)}</td>
+                            <td>$${currentBalance.toFixed(2)}</td>
+                            <td>
+                                <span class="account-link" onclick="viewAccountDetails('${reg.id}')">विवरण</span>
+                                <button class="withdraw-btn" onclick="openWithdrawalModal('${reg.id}')">विड्रॉल</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                accountHTML += `</tbody></table></div>`;
+            }
+            
+            accountDetails.innerHTML = accountHTML;
+        }
+        
+        function openWithdrawalModal(regId) {
+            withdrawalModal.style.display = 'block';
+            document.getElementById('withdrawalDate').valueAsDate = new Date();
+            document.getElementById('withdrawalRegId').value = regId;
+        }
+        
+        withdrawalForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const regId = document.getElementById('withdrawalRegId').value;
+            const withdrawalDate = document.getElementById('withdrawalDate').value;
+            const withdrawalAmount = parseFloat(document.getElementById('withdrawalAmount').value);
+            
+            const reg = registrations.find(r => r.id === regId);
+            
+            if (!reg) {
+                alert('रजिस्ट्रेशन नहीं मिला!');
+                return;
+            }
+            
+            const daysPassed = calculateDaysPassed(reg.investmentDate);
+            const profitToDate = calculateProfit(reg.investmentAmount, reg.investmentRate, daysPassed);
+            const totalWithdrawn = calculateTotalWithdrawn(reg.withdrawals);
+            const currentBalance = reg.investmentAmount + profitToDate - totalWithdrawn;
+            
+            if (withdrawalAmount > currentBalance) {
+                alert(`विड्रॉल राशि उपलब्ध बैलेंस से अधिक है! अधिकतम विड्रॉल राशि: $${currentBalance.toFixed(2)}`);
+                return;
+            }
+            
+            reg.withdrawals.push({
+                date: withdrawalDate,
+                amount: withdrawalAmount
+            });
+            
+            localStorage.setItem('registrations', JSON.stringify(registrations));
+            
+            alert(`विड्रॉल रिक्वेस्ट सफल! $${withdrawalAmount.toFixed(2)} की विड्रॉल रिक्वेस्ट सबमिट की गई है।`);
+            withdrawalForm.reset();
+            withdrawalModal.style.display = 'none';
+            
+            if (registrationsList.style.display === 'block') {
+                updateRegistrationsTable();
+            }
+            
+            if (accountModal.style.display === 'block') {
+                viewAccountDetails(regId);
+            }
+        });
+        
+        function downloadAccountStatement(regId) {
+            const reg = registrations.find(r => r.id === regId);
+            
+            if (!reg) {
+                alert('रजिस्ट्रेशन नहीं मिला!');
+                return;
+            }
+            
+            const daysPassed = calculateDaysPassed(reg.investmentDate);
+            const profitToDate = calculateProfit(reg.investmentAmount, reg.investmentRate, daysPassed);
+            const totalWithdrawn = calculateTotalWithdrawn(reg.withdrawals);
+            const currentBalance = reg.investmentAmount + profitToDate - totalWithdrawn;
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            
+            csvContent += "TradeDynasty - Account Statement\r\n";
+            csvContent += `Registration ID: ${reg.id}\r\n`;
+            csvContent += `Name: ${reg.name}\r\n`;
+            csvContent += `District: ${reg.district}\r\n`;
+            csvContent += `State: ${reg.state}\r\n`;
+            csvContent += `Investment Date: ${formatDate(reg.investmentDate)}\r\n`;
+            csvContent += `Investment Amount: $${reg.investmentAmount.toFixed(2)}\r\n`;
+            csvContent += `Investment Rate: ${reg.investmentRate}%\r\n`;
+            csvContent += `Days Passed: ${daysPassed}\r\n`;
+            csvContent += `Profit to Date: $${profitToDate.toFixed(2)}\r\n`;
+            csvContent += `Total Withdrawn: $${totalWithdrawn.toFixed(2)}\r\n`;
+            csvContent += `Current Balance: $${currentBalance.toFixed(2)}\r\n`;
+            csvContent += "\r\n";
+            
+            csvContent += "Daily Account Statement\r\n";
+            csvContent += "Date,Day,Investment,Withdrawal Date,Withdrawal Amount,Balance\r\n";
+            
+            const startDate = new Date(reg.investmentDate);
+            let currentBalanceCalc = reg.investmentAmount;
+            
+            for (let day = 0; day <= daysPassed; day++) {
+                const currentDate = new Date(startDate);
+                currentDate.setDate(startDate.getDate() + day);
+                
+                const dailyProfit = currentBalanceCalc * (reg.investmentRate / 100);
+                currentBalanceCalc += dailyProfit;
+                
+                const withdrawalOnThisDay = reg.withdrawals.find(w => {
+                    const withdrawalDate = new Date(w.date);
+                    return withdrawalDate.toDateString() === currentDate.toDateString();
+                });
+                
+                let withdrawalDate = '-';
+                let withdrawalAmount = '-';
+                
+                if (withdrawalOnThisDay) {
+                    withdrawalDate = formatDate(withdrawalOnThisDay.date);
+                    withdrawalAmount = `-$${withdrawalOnThisDay.amount.toFixed(2)}`;
+                    currentBalanceCalc -= withdrawalOnThisDay.amount;
+                }
+                
+                csvContent += `${formatDate(currentDate)},${day},${day === 0 ? `+$${reg.investmentAmount.toFixed(2)}` : '+'},${withdrawalDate},${withdrawalAmount},$${currentBalanceCalc.toFixed(2)}\r\n`;
+            }
+            
+            csvContent += "\r\n";
+            
+            csvContent += "Weekly Progress\r\n";
+            csvContent += "Week,Week Return,On Investment,Total Amount,Profit\r\n";
+            
+            const weeks = Math.ceil(daysPassed / 7);
+            for (let week = 1; week <= weeks; week++) {
+                const weekStartDay = (week - 1) * 7;
+                const weekEndDay = Math.min(week * 7 - 1, daysPassed);
+                
+                if (weekEndDay < weekStartDay) continue;
+                
+                const startBalance = reg.investmentAmount * Math.pow(1 + reg.investmentRate/100, weekStartDay);
+                const endBalance = reg.investmentAmount * Math.pow(1 + reg.investmentRate/100, weekEndDay);
+                const weekReturn = endBalance - startBalance;
+                const weekInvestment = reg.investmentAmount;
+                const weekTotal = endBalance;
+                const weekProfit = weekReturn;
+                
+                csvContent += `${week},$${weekReturn.toFixed(2)},$${weekInvestment.toFixed(2)},$${weekTotal.toFixed(2)},$${weekProfit.toFixed(2)}\r\n`;
+            }
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `TradeDynasty_Statement_${reg.id}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        function calculateReturn() {
+            const investmentAmount = parseFloat(document.getElementById('investmentAmount').value) || 50;
+            const timePeriod = parseInt(document.getElementById('timePeriod').value) || 30;
+            const growthRate = parseFloat(document.getElementById('growthRate').value) || 1.072;
+            
+            const currentValue = investmentAmount * Math.pow(1 + growthRate/100, timePeriod);
+            const totalProfit = currentValue - investmentAmount;
+            const progressPercent = Math.min(100, (timePeriod / 65) * 100);
+            const finalValue = investmentAmount * Math.pow(1 + growthRate/100, 65);
+            
+            document.getElementById('initialAmount').textContent = `$${investmentAmount.toFixed(2)}`;
+            document.getElementById('period').textContent = `${timePeriod} दिन`;
+            document.getElementById('growthRateValue').textContent = `${growthRate}%`;
+            document.getElementById('currentValue').textContent = `$${currentValue.toFixed(2)}`;
+            document.getElementById('totalProfit').textContent = `$${totalProfit.toFixed(2)}`;
+            document.getElementById('progressPercent').textContent = `${progressPercent.toFixed(1)}%`;
+            document.getElementById('finalValue').textContent = `$${finalValue.toFixed(2)}`;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+            
+            document.getElementById('result').style.display = 'block';
+        }
+        
+        backupBtn.addEventListener('click', function() {
+            const data = {
+                registrations: registrations,
+                nextRegId: nextRegId,
+                backupDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `investment_backup_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            alert('डाटा बैकअप सफलतापूर्वक डाउनलोड हो गया!');
+        });
+        
+        restoreBtn.addEventListener('click', function() {
+            restoreFile.click();
+        });
+        
+        restoreFile.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (confirm('क्या आप वाकई डाटा रिस्टोर करना चाहते हैं? मौजूदा सभी डाटा ओवरराइट हो जाएगा।')) {
+                        registrations = data.registrations || [];
+                        nextRegId = data.nextRegId || 1001;
+                        
+                        localStorage.setItem('registrations', JSON.stringify(registrations));
+                        localStorage.setItem('nextRegId', nextRegId);
+                        
+                        updateRegistrationsTable();
+                        alert('डाटा सफलतापूर्वक रिस्टोर हो गया!');
+                    }
+                } catch (error) {
+                    alert('अमान्य बैकअप फाइल! कृपया सही JSON फाइल चुनें।');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+        
+        deleteBtn.addEventListener('click', function() {
+            if (confirm('क्या आप वाकई सभी डाटा हटाना चाहते हैं? यह क्रिया वापस नहीं की जा सकती!')) {
+                if (confirm('आप सभी रजिस्ट्रेशन और डाटा हटाने जा रहे हैं। क्या आप पक्का करते हैं?')) {
+                    registrations = [];
+                    nextRegId = 1001;
+                    
+                    localStorage.removeItem('registrations');
+                    localStorage.removeItem('nextRegId');
+                    
+                    updateRegistrationsTable();
+                    alert('सभी डाटा सफलतापूर्वक हटा दिए गए हैं!');
+                }
+            }
+        });
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', async function() {
+            document.getElementById('investmentDate').valueAsDate = new Date();
+            
+            try {
+                const googleData = await loadFromGoogleSheets();
+                
+                if (googleData.length > 0 && Array.isArray(googleData)) {
+                    const convertedData = googleData.map(item => ({
+                        id: item.RegistrationId || `REG${1000 + Math.floor(Math.random() * 9000)}`,
+                        name: item.Name || '',
+                        district: item.District || '',
+                        state: item.State || '',
+                        investmentDate: item.InvestmentDate || new Date().toISOString().split('T')[0],
+                        investmentAmount: parseFloat(item.InvestmentAmount) || 0,
+                        investmentRate: parseFloat(item.InvestmentRate) || 1.072,
+                        withdrawals: []
+                    }));
+                    
+                    const existingIds = registrations.map(r => r.id);
+                    const newRegistrations = convertedData.filter(item => !existingIds.includes(item.id));
+                    
+                    if (newRegistrations.length > 0) {
+                        registrations = [...registrations, ...newRegistrations];
+                        localStorage.setItem('registrations', JSON.stringify(registrations));
+                        
+                        const numericIds = registrations
+                            .map(r => parseInt(r.id.replace('REG', '')))
+                            .filter(id => !isNaN(id));
+                        
+                        if (numericIds.length > 0) {
+                            const maxId = Math.max(...numericIds);
+                            nextRegId = maxId + 1;
+                            localStorage.setItem('nextRegId', nextRegId);
+                        }
+                        
+                        console.log(`Loaded ${newRegistrations.length} registrations from Google Sheets`);
+                    }
+                }
+            } catch (error) {
+                console.log('Could not load data from Google Sheets, using local data only');
+            }
+            
+            if (registrations.length > 0 && registrationsList.style.display === 'block') {
+                updateRegistrationsTable();
+            }
+        });
+    </script>
+</body>
+</html>
